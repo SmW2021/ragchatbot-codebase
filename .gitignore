@@ -29,3 +29,8 @@ uploads/
 # OS
 .DS_Store
 Thumbs.db
+
+# Claude Code / local tooling
+.claude/
+.playwright-mcp/
+.trees/
