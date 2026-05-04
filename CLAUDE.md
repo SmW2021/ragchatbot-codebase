@@ -37,6 +37,22 @@ uv run python script.py
 uv run command_name
 ```
 
+### Testing
+```bash
+# Run all tests
+uv run pytest
+
+# Run a single test file
+uv run pytest backend/tests/test_vector_store.py
+
+# Run a single test function
+uv run pytest backend/tests/test_vector_store.py::TestVectorStore::test_add_course_metadata
+
+# Filter by marker (defined in pyproject.toml: unit, integration, api, slow)
+uv run pytest -m unit
+```
+Tests live in `backend/tests/`; pytest config and markers are in `pyproject.toml`.
+
 ### Code Quality Tools
 
 #### Prerequisites
@@ -94,13 +110,20 @@ This is a Retrieval-Augmented Generation (RAG) system for course materials with 
 - Supports filtered search by course name and lesson number
 
 **AIGenerator (backend/ai_generator.py)**: Anthropic Claude API integration
-- Uses claude-sonnet-4-20250514 model
+- Uses claude-sonnet-4-6 model
 - Implements tool calling for search functionality
 - Maintains conversation history via SessionManager
+- Performs up to 2 sequential rounds of tool calls per query, then a final tool-less call to synthesize an answer (see ai_generator.py:84). Tool errors abort the loop early.
 
 **Search Tools (backend/search_tools.py)**: Tool-based search system
 - CourseSearchTool: Semantic search across course content with intelligent course name resolution
+- CourseOutlineTool: Returns course structure (title, link, lesson list) for outline-style queries
 - ToolManager: Manages tool registration and execution for AI model
+
+### API Endpoints
+- `POST /api/query` — `{query, session_id?}` → `{answer, sources, source_links, session_id}`
+- `GET /api/courses` — returns `{total_courses, course_titles}`
+- `POST /api/clear-session` — `{session_id}` clears conversation history
 
 ### Data Flow
 1. Course documents (PDF, DOCX, TXT) are loaded from docs/ directory on startup
@@ -129,3 +152,5 @@ This is a Retrieval-Augmented Generation (RAG) system for course materials with 
 - FastAPI serves both API endpoints (/api/*) and static frontend files
 - CORS is configured for development with broad permissions
 - No-cache headers are set for static files during development
+- The server must be started from the `backend/` directory — startup loads docs from the relative path `../docs` (see app.py:117).
+- Course documents are expected to begin with `Course Title:`, `Course Link:`, `Course Instructor:` header lines, followed by `Lesson N: <title>` markers (with optional `Lesson Link:` on the next line). Files without lesson markers are stored as a single un-lessoned blob.

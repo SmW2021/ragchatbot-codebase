@@ -746,27 +746,30 @@ details[open] .suggested-header::before {
 
 /* New Chat Button */
 .new-chat-button {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #0c4a6e;
     cursor: pointer;
-    padding: 0.5rem 0;
+    padding: 0.4rem 0.75rem;
     border: none;
-    background: none;
+    outline: none;
+    background: #bae6fd;
     text-align: left;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    transition: color 0.2s ease;
-    width: 100%;
+    border-radius: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
+    display: inline-block;
+    width: auto;
 }
 
 .new-chat-button:focus {
     outline: none;
-    color: var(--primary-color);
+    background: #7dd3fc;
 }
 
 .new-chat-button:hover {
-    color: var(--primary-color);
+    background: #7dd3fc;
 }
 
 /* Suggested Questions in Sidebar */

@@ -142,7 +142,7 @@ function addMessage(content, type, sources = null, sourceLinks = null, isWelcome
         const sourcesHtml = sources.map((source, index) => {
             const link = sourceLinks && sourceLinks[index];
             if (link) {
-                return `<a href="${link}" target="_blank" class="source-link">${source}</a>`;
+                return `<a href="${link}" target="_blank" rel="noopener noreferrer" class="source-link">${source}</a>`;
             } else {
                 return source;
             }
